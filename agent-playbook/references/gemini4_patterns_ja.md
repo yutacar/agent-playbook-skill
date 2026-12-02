@@ -115,3 +115,9 @@ Google Cloud の「Gemini 4 Agent Patterns（01〜10）」に基づく、Gemini 
    * 会話を `store=true` で保存し、次のエージェントや人間承認後の再開時には `previous_interaction_id` を指定して呼び出すことで、コンテキスト全体の再送を防ぎます。
 8. **共通プレフィックスによる暗黙的キャッシュ（Swarm）**
    * Swarm の全メンバーに 4,096 トークン以上の同一プレフィックスを先頭に与えることで暗黙的キャッシュ（Implicit caching）が有効になり、Neon のキャッシュ済み入力コストが大幅に下がります（$1 → $0.15 / 1M tokens）。
+
+---
+
+## 出典
+
+* https://x.com/0xmovez/status/2128139541785792881

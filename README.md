@@ -45,6 +45,7 @@ cat agent-playbook-skill/GEMINI.md.snippet >> ~/.gemini/GEMINI.md
 
 ## ベース・クレジット
 
-本リポジトリのプレイブックおよび運用原則は、以下のポストで共有された `GEMINI.md` をベースに日本語化・Antigravity スキル構成へ再整理したものです：
+本リポジトリのプレイブック・運用原則および Gemini 4 設計パターンは、以下のポストで共有された資料をベースに日本語化・Antigravity スキル構成へ再整理したものです：
 
-* https://x.com/0xMovez/status/2127050304856195145
+* プレイブック＆運用原則（`GEMINI.md`）: https://x.com/0xMovez/status/2127050304856195145
+* Gemini 4 エージェント設計パターン＆実装ルール: https://x.com/0xmovez/status/2128139541785792881
