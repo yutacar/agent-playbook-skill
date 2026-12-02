@@ -16,7 +16,8 @@ Google Antigravity 向けの **AI エージェント構築プレイブック（�
 └── agent-playbook/
     ├── SKILL.md                        # 行番号付き章マップ＆スキル定義
     └── references/
-        └── playbook_ja.md              # 日本語版プレイブック全文
+        ├── playbook_ja.md              # 日本語版プレイブック全文
+        └── gemini4_patterns_ja.md      # Gemini 4 エージェント設計パターン＆ADK実装ルール
 ```
 
 ## 導入手順（macOS / Linux）
