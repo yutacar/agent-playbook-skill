@@ -1,14 +1,14 @@
 ---
 name: agent-playbook
 description: >-
-  AI エージェントのアーキテクチャ設計、ツール設計、グラフ／ループ制御、ガードレール、メモリ設計、独立レビュー、評価（Evals）、本番チェックリスト、および Gemini 4（Neon / Hydrogen / Carbon）のモデル選定・10設計パターン・ADK 実装ルールの実践プレイブック。
-  AI エージェント・マルチエージェント・ワークフロー・ツール・評価基盤を設計、実装、レビュー、または改善するときに使用する。
+  AI エージェントのアーキテクチャ設計、ツール設計、グラフ／ループ制御、ガードレール、メモリ設計、独立レビュー、評価（Evals）、本番チェックリスト、Gemini 4（Neon / Hydrogen / Carbon）のモデル選定・10設計パターン・ADK 実装ルール、および Antigravity /swarm ロングラン運用の実践プレイブック。
+  AI エージェント・マルチエージェント・Swarm・ワークフロー・ツール・評価基盤を設計、実装、レビュー、または改善するときに使用する。
 ---
 
 # AI エージェント構築プレイブック（オンデマンド参照スキル）
 
 信頼性の高い AI エージェントシステムを設計・実装・レビューするための実践ガイドです。  
-汎用プレイブック全文は [playbook_ja.md](./references/playbook_ja.md)、Gemini 4 / ADK 固有の設計パターンと実装ルールは [gemini4_patterns_ja.md](./references/gemini4_patterns_ja.md) に配置しています。タスクに該当する箇所だけを行範囲指定で読み込んで参照してください。
+汎用プレイブック全文は [playbook_ja.md](./references/playbook_ja.md)、Gemini 4 / ADK 固有の設計パターンと実装ルールは [gemini4_patterns_ja.md](./references/gemini4_patterns_ja.md)、Antigravity `/swarm` の大規模・ロングラン運用ルールは [swarm_playbook_ja.md](./references/swarm_playbook_ja.md) に配置しています。タスクに該当する箇所だけを行範囲指定で読み込んで参照してください。
 
 ## 原文章マップ（`./references/playbook_ja.md`）
 
@@ -30,8 +30,15 @@ description: >-
 - **3. 推奨構成とプロンプト例（L41-L91）**: パターン 01〜10 の推奨モデル構成と即用プロンプト例
 - **4. Gemini 4 / ADK 実装ルール（L95-L117）**: `FunctionResponse`、並列呼び出し整合性、`continuation_token`、`previous_interaction_id`、暗黙的キャッシュ
 
+## Antigravity `/swarm` 実践運用マップ（`./references/swarm_playbook_ja.md`）
+
+- **1. `/swarm` の 4 ロール構成（L7-L16）**: Coordinator / Worker / Verifier / Monitor の責務分離
+- **2. 12 時間ベンチマーク実測ボトルネック（L20-L32）**: 指示待ち遊休・並列マージ衝突・スコア頭打ちの実測値と教訓
+- **3. 長期スウォームの 3 つの必須ルール（L36-L47）**: 完全な隔離（worktree）、明確な境界と非同期自律、可視性と検証ゲート
+- **4. 採用判断とコスト管理（L51-L55）**: Pick / Skip 基準とモデル使い分け
+
 ## 参照時の手順
 
-1. 上記マップからタスクに該当する行範囲を選び、`./references/playbook_ja.md` または `./references/gemini4_patterns_ja.md` を読み込む。
+1. 上記マップからタスクに該当する行範囲を選び、`./references/playbook_ja.md`、`./references/gemini4_patterns_ja.md`、または `./references/swarm_playbook_ja.md` を読み込む。
 2. 決定論的処理とモデル推論の境界、ツールスキーマ、予算上限、評価ケース（および Gemini 4 利用時はモデル・思考レベルと API 制約）の観点で設計またはレビューを行う。
 3. 不可逆なアクションや本番リリース前には、第 17 章（アンチパターン）および第 18 章（本番環境チェックリスト）に照らして確認する。
