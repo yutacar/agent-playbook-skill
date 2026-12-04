@@ -5,7 +5,7 @@ Google Antigravity 向けの **AI エージェント構築・ハーネス設計�
 約 1,000 行超の知識ベースを `GEMINI.md` に全文貼ると毎回のトークンを圧迫しキャッシュ効率も低下するため、以下の 2 層に分けて運用します：
 
 1. **`~/.gemini/GEMINI.md`（常時読み込み）**: 運用原則 10 行だけを追記（トークン負荷ほぼゼロ・キャッシュ安定）
-2. **`~/.gemini/config/skills/agent-playbook/`（オンデマンド読み込み）**: 約 50 行の `SKILL.md` に行番号付きマップを置き、必要な `references/*.md` の該当行範囲だけピンポイント参照
+2. **`~/.gemini/config/skills/agent-playbook/`（オンデマンド読み込み）**: 約 45 行の `SKILL.md` に参照マップを置き、長大な `playbook_ja.md` は行範囲指定、他 3 ファイルは用途別ファイル単位でピンポイント参照
 
 ## 構成
 
@@ -14,9 +14,9 @@ Google Antigravity 向けの **AI エージェント構築・ハーネス設計�
 ├── README.md
 ├── GEMINI.md.snippet                   # ~/.gemini/GEMINI.md へ追記する10行の原則
 └── agent-playbook/
-    ├── SKILL.md                        # 行番号付きマップ＆スキル定義（約50行）
+    ├── SKILL.md                        # 参照マップ＆スキル定義（約45行）
     └── references/
-        ├── playbook_ja.md              # 汎用AIエージェント構築プレイブック全文
+        ├── playbook_ja.md              # 汎用AIエージェント構築プレイブック（行範囲参照）
         ├── gemini4_patterns_ja.md      # Gemini 4 エージェント設計パターン＆ADK実装ルール
         ├── harness_design_ja.md        # Antigravity 4層ハーネス設計（LEARN/GUARD/REVIEW/SCORE）
         └── swarm_playbook_ja.md        # Antigravity /swarm 実践・立ち上げ4フェーズ＆ロングラン運用
@@ -68,7 +68,7 @@ cat agent-playbook-skill/GEMINI.md.snippet >> ~/.gemini/GEMINI.md
 
 本リポジトリのプレイブック・運用原則・Gemini 4 設計パターン・4 層ハーネス設計・`/swarm` 運用ルールは、以下の資料をベースに日本語化・Antigravity スキル構成へ再整理したものです：
 
-* プレイブック＆運用原則（`GEMINI.md`）: https://x.com/0xMovez/status/2127050304856195145
+* プレイブック（8 本の解説動画ベース）＆運用原則（`GEMINI.md`）: https://x.com/0xMovez/status/2127050304856195145
 * Gemini 4 エージェント設計パターン＆実装ルール: https://x.com/0xmovez/status/2128139541785792881
 * Antigravity `/swarm` 実践・12 時間ベンチマーク（前編・後編 / Google Cloud Japan）:
   * https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1

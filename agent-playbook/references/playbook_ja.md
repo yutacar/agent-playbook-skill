@@ -1,5 +1,5 @@
-# Gemini Neon 4 で信頼性の高い AI エージェントを構築する
-エージェントのアーキテクチャ、ループ、グラフ、メモリ、ツール、ガードレール、レビュー、および評価のための実践的プレイブック。本ドキュメントでは、選択された推論モデルの名称として Gemini Neon 4 を使用しています。実際の実装では、SDK のモデル識別子に置き換えてください。以下のアーキテクチャは特定のモデルやフレームワークに依存しません。
+# Gemini 4 Neon で信頼性の高い AI エージェントを構築する
+エージェントのアーキテクチャ、ループ、グラフ、メモリ、ツール、ガードレール、レビュー、および評価のための実践的プレイブック。本ドキュメントでは、選択された推論モデルの名称として Gemini 4 Neon を使用しています。実際の実装では、SDK のモデル識別子に置き換えてください。以下のアーキテクチャは特定のモデルやフレームワークに依存しません。
 ---
 
 ## 1. 基本理念
@@ -8,17 +8,15 @@
 
 ```
 エージェントシステム = モデル + ツール + 状態（State） + 制御フロー + ガードレール + 評価（Evals）
-
 ```
 実践ルール：
 
 ```
 決定論的な処理 → 関数またはサービス
-曖昧な推論 → Gemini Neon 4
+曖昧な推論 → Gemini 4 Neon
 必須の実行順序 → ワークフローまたはグラフ
 反復的な改善 → 制限付きループ（Bounded loop）
 不可逆なアクション → 検証 + 確認 + 監査
-
 ```
 コードで正確性を保証できる領域について、モデルに「正確であること」を求めてはいけません。
 ---
@@ -75,7 +73,7 @@
  └──► グラフワークフロー
        │
        ├──► データ取得ノード
-       ├──► Gemini Neon 4 推論ノード
+       ├──► Gemini 4 Neon 推論ノード
        ├──► 決定論的ポリシーノード
        ├──► ツール / アクションノード
        ├──► 独立レビュアー
@@ -83,7 +81,6 @@
  │
  ▼
 出力検証 ──► 監査ログ ──► 応答
-
 ```
 ### モデルを取り巻く4つのレイヤー
 #### レイヤー 1：学習・コンテキスト（Learn）
@@ -156,13 +153,11 @@
   "side_effect": true,
   "requires_confirmation": true
 }
-
 ```
 広範すぎるツールは避けます：
 
 ```
 manage_order(order_id, action, options)
-
 ```
 細分化された操作を優先します：
 
@@ -171,7 +166,6 @@ get_order(order_id)
 check_refund_eligibility(order_id)
 preview_refund(order_id, amount)
 create_refund(order_id, amount, eligibility_token, idempotency_key)
-
 ```
 モデルに正確な返金額を計算させたり、自身の権限を検証させたり、操作が成功したと主張させたりしてはいけません。それらはコードで行う必要があります。
 ---
@@ -197,7 +191,6 @@ validate_output()     # コード
  │
  ▼
 END
-
 ```
 ### ファンアウトとファンイン
 
@@ -205,7 +198,6 @@ END
                ┌──► get_order ─────┐
 START ── fanout ─┼──► get_payment ───┼──► join ──► policy_check
                └──► get_history ───┘
-
 ```
 独立した読み取り処理は並列に実行します。Join ノードは必須のすべてのブランチの完了を待ち、それらの結果を型付きオブジェクトに統合します。
 ### ルーティング
@@ -220,9 +212,8 @@ def route(case):
     if case.eligible:
         return "execute_action"
     return "reject"
-
 ```
-入力が自由形式の自然言語であり、通常のルールでは確実に分類できない場合にのみ、Gemini Neon 4 をルーターとして使用します。選択されたルートは、その後必ず許可リストと照合して検証してください。
+入力が自由形式の自然言語であり、通常のルールでは確実に分類できない場合にのみ、Gemini 4 Neon をルーターとして使用します。選択されたルートは、その後必ず許可リストと照合して検証してください。
 ### ヒューマン・イン・ザ・ループ（Human in the loop）
 ワークフローは状態を永続化し、人間の判断後に再開できる必要があります。
 
@@ -235,7 +226,6 @@ risk_check ── 高リスク ──► WAITING_FOR_APPROVAL
  低リスク                        ▼
  │                        resume(event)
  └──────────────────────► execute_action
-
 ```
 プロンプトの指示だけで待機をシミュレートしてはいけません。アプリケーション層でワークフローを確実に停止させてください。
 ---
@@ -247,7 +237,6 @@ risk_check ── 高リスク ──► WAITING_FOR_APPROVAL
 計画 (Plan) → 実行 (Act) → 観察 (Observe) → 確認 (Check) → 改善 (Improve)
   ▲                                                            │
   └────────────────────────────────────────────────────────────┘
-
 ```
 すべてのループには以下が必要です：
 * max_iterations（最大反復回数）
@@ -263,7 +252,7 @@ def run_loop(task, budget, evaluator):
     state = create_state(task)
 
     for attempt in range(budget.max_iterations):
-        proposal = gemini_neon_4.act(state)
+        proposal = gemini_4_neon.act(state)
         action = validate_action(proposal.action)
         observation = execute(action)
         score = evaluator.evaluate(task, observation)
@@ -277,7 +266,6 @@ def run_loop(task, budget, evaluator):
             break
 
     return escalate_to_human(state)
-
 ```
 よくある4つのループの失敗
 1. 暴走ループ： 停止ルールがなく、トークンと費用を消費し続ける。
@@ -300,7 +288,6 @@ def run_loop(task, budget, evaluator):
  ├── 配送スペシャリスト (Shipping specialist)
  ├── 請求スペシャリスト (Billing specialist)
  └── ポリシースペシャリスト (Policy specialist)
-
 ```
 すべてのスペシャリストが同じ基盤モデルを使用していても構いません。それぞれの役割は、指示、ツール、およびコンテキストによって決まります。
 構造化データで渡せる場合、ハンドオフに自由記述の要約を使わないでください：
@@ -319,7 +306,6 @@ def run_loop(task, budget, evaluator):
   "uncertainties": [],
   "requested_next_action": "check_refund_eligibility"
 }
-
 ```
 以下の2点を評価します：
 1. タスクが適切なスペシャリストに委譲されたか？
@@ -342,7 +328,6 @@ skills/
       error-codes.md
     scripts/
       validate_refund.py
-
 ```
 スキルのメタデータには、そのスキルが適用される条件を正確に記述する必要があります。指示内容には、プロセス、制約、検証ステップ、および停止条件を定義します。
 完全なマニュアルの代わりに、簡潔なリポジトリマップを使用します：
@@ -394,7 +379,6 @@ skills/
  ├── 永続的な理解を抽出する
  ├── 重複排除 / 統合 / 期限切れ処理を行う
  └── 来歴（Provenance）と信頼度を保存する
-
 ```
 セマンティックメモリの例：
 
@@ -410,7 +394,6 @@ skills/
   "expires_at": null,
   "sensitivity": "low"
 }
-
 ```
 
 ---
@@ -466,7 +449,6 @@ overall_pass_rate >= 95%
 side_effect_errors = 0
 p95_latency <= 目標値
 mean_cost <= 予算
-
 ```
 
 ---
@@ -486,7 +468,6 @@ mean_cost <= 予算
 → 独立した意味的レビュー (independent semantic review)
 → 人間による承認 (human approval)
 → デプロイ (deploy)
-
 ```
 テストのすり抜け（ゲーミング）防止
 * 新しいテストは、まず古い実装に対して失敗することを確認する。
@@ -516,7 +497,6 @@ approval_received
 memory_written
 evaluation_completed
 run_completed / run_failed / run_escalated
-
 ```
 記録項目：
 * run_id、trace_id、user_id
@@ -569,11 +549,10 @@ agent-system/
     architecture.md
     repository-map.md
     operations.md
-
 ```
 
 ---
-## 14. Gemini Neon 4 用システムプロンプトテンプレート
+## 14. Gemini 4 Neon 用システムプロンプトテンプレート
 プロンプトは振る舞いを定義するために使用し、アプリケーション層の制御の代わりにしないでください。
 ```markdown
 # 役割 (Role)
@@ -748,32 +727,3 @@ agent-system/
 - [ ] モデル、プロンプト、ツールのバージョンが記録されている。
 - [ ] 合格率、p95 レイテンシ、コストが監視されている。
 - [ ] インシデントがリグレッションケースとして追加されている。
----
-
-## 19. コンパクトな運用原則
-
-```
-1つのエージェントから始める。
-狭い責務のツールを与える。
-厳密なルールはコードに移す。
-必須のステップはグラフに組み込む。
-独立したステップは並列実行する。
-すべてのループに予算上限と測定可能なゴールを設ける。
-生成と批評を分離する。
-事実は正確に、理解は意味的に保存する。
-結果と経路の両方を評価する。
-決定論的ゲートとリグレッション評価なしにリリースしない。
-
-```
-
----
-## 20. 統合に使用したソース
-本プレイブックは、8本の動画のクリーンな字幕およびローカル文字起こしから統合されたものです。内容は逐語的な文字起こしではなく、トピックごとに再構成・言い換えを行っています。
-1. [Graph Engineering with ADK](https://youtu.be/Mzr7byMFy_4)
-2. [Why everyone is talking about graphs in AI (and when to skip them)](https://youtu.be/2sS9XS-Fw90)
-3. [4 ways loop engineering fails (and how to fix them)](https://youtu.be/ruNekO9De8E)
-4. [Building a custom evaluation for your agent](https://youtu.be/GatM9XV0gOw)
-5. [3 ways to design your agentic system](https://youtu.be/czosBPhFnDI)
-6. [AI Agent Memory Architecture](https://youtu.be/8C4bh59FtsI)
-7. [How Google engineers build AI agents in production](https://youtu.be/BKVDdL1InsA)
-8. [AI agent design patterns](https://youtu.be/GDm_uH6VxPY)

@@ -1,6 +1,6 @@
 # Antigravity 4 層ハーネス設計ガイド（LEARN / GUARD / REVIEW / SCORE）
 
-Antigravity をプロジェクト内で安定・再現性高く稼働させるための「プロジェクト側ハーネス（ルール・権限・確認手順・検証ループ）」設計ガイドです。最初から 100 点を作らず、最小 4 点セットで 1 タスク回しながら育てます。
+Antigravity をプロジェクト内で安定・再現性高く稼働させるための「作業環境側ハーネス（ルール・権限・確認手順・検証ループ）」設計ガイドです（構築するエージェントアプリ本体の 4 層設計は `playbook_ja.md` 第 3 章を参照）。最初から 100 点を作らず、最小 4 点セットで 1 タスク回しながら育てます。
 
 ---
 
@@ -10,7 +10,7 @@ Antigravity をプロジェクト内で安定・再現性高く稼働させる�
 |---|---|---|---|
 | **LEARN** | 必要な前提情報を過不足なく渡す | `AGENTS.md` / `.agents/skills/` / `references/` | ① `AGENTS.md`（憲法・150 行以内） |
 | **GUARD** | 危険操作とスコープ暴走を防ぐ | Permissions（Allow/Ask/Deny）・`never.md`・環境分離 | ② 権限ルール（Allow / Ask / Deny） |
-| **REVIEW** | 実装と検証を分離し思い込みを潰す | Plan 先行承認・Diff 確認・独立 Subagent 検品 | ③ 最初の Skill または Workflow |
+| **REVIEW** | 実装と検証を分離し思い込みを潰す | Plan 先行承認・Diff 確認・独立 Subagent 検品 | ③ 最初の Skill（標準手順の定義） |
 | **SCORE** | 客観基準で品質を測り再発防止へ還元 | DoD（完了基準）・自動テスト・改善ログ還元 | ④ 完了確認コマンド / DoD 基準 |
 
 ---
@@ -24,10 +24,8 @@ project-root/
 │   ├── rules/
 │   │   ├── coding-standards.md     # コーディング・文体規約
 │   │   └── never.md                # 絶対禁止事項（NEVERリスト）
-│   ├── agents/<name>.md            # エージェント別定義（所有パス・ツール・model・sandbox指定）
-│   ├── workflows/implement.md      # 計画→実装→検証→レビューの標準フロー
 │   ├── skills/<name>/
-│   │   ├── SKILL.md                # 特定業務の手順（オンデマンド読込）
+│   │   ├── SKILL.md                # 業務・実装フロー手順（オンデマンド読込・旧 workflows/ は skills/ へ統合）
 │   │   └── references/             # 仕様書・テンプレート（正本を明記）
 │   ├── hooks.json                  # PreToolUse / PostToolUse フック設定
 │   └── mcp_config.json             # 許可する MCP サーバー定義
@@ -61,7 +59,7 @@ project-root/
 ```text
 このリポジトリの構成を調査し、4層ハーネス（LEARN / GUARD / REVIEW / SCORE）の最小4点セットを設計してください。
 1. 現状の課題を3点挙げる（LEARN）
-2. AGENTS.md（150行以内）、Permissions（Allow/Ask/Deny）、最初のSkill/Workflow、DoD検証コマンド案を提示する（GUARD/SCORE）
+2. AGENTS.md（150行以内）、Permissions（Allow/Ask/Deny）、最初のSkill、DoD検証コマンド案を提示する（GUARD/SCORE）
 承認するまでファイル作成・編集は行わないでください。
 ```
 
