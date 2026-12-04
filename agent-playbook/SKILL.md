@@ -1,16 +1,16 @@
 ---
 name: agent-playbook
 description: >-
-  AI エージェントのアーキテクチャ設計、ツール設計、グラフ／ループ制御、ガードレール、メモリ設計、独立レビュー、評価（Evals）、本番チェックリスト、Gemini 4（Neon / Hydrogen / Carbon）のモデル選定・10設計パターン・ADK 実装ルール、および Antigravity /swarm ロングラン運用の実践プレイブック。
-  AI エージェント・マルチエージェント・Swarm・ワークフロー・ツール・評価基盤を設計、実装、レビュー、または改善するときに使用する。
+  AI エージェントのアーキテクチャ設計、ツール設計、グラフ／ループ制御、ガードレール、メモリ設計、独立レビュー、評価（Evals）、本番チェックリスト、Gemini 4（Neon / Hydrogen / Carbon）のモデル選定・10設計パターン・ADK 実装ルール、Antigravity 4 層ハーネス設計（LEARN / GUARD / REVIEW / SCORE）、および `/swarm` ロングラン運用の実践プレイブック。
+  AI エージェント・マルチエージェント・Swarm・ハーネス（AGENTS.md / .agents/）・ワークフロー・ツール・評価基盤を設計、実装、レビュー、または改善するときに使用する。
 ---
 
 # AI エージェント構築プレイブック（オンデマンド参照スキル）
 
-信頼性の高い AI エージェントシステムを設計・実装・レビューするための実践ガイドです。  
-汎用プレイブック全文は [playbook_ja.md](./references/playbook_ja.md)、Gemini 4 / ADK 固有の設計パターンと実装ルールは [gemini4_patterns_ja.md](./references/gemini4_patterns_ja.md)、Antigravity `/swarm` の大規模・ロングラン運用ルールは [swarm_playbook_ja.md](./references/swarm_playbook_ja.md) に配置しています。タスクに該当する箇所だけを行範囲指定で読み込んで参照してください。
+信頼性の高い AI エージェントシステムと Antigravity ハーネスを設計・実装・レビューするための実践ガイドです。  
+リファレンスは役割ごとに 4 ファイルへ分割しています。タスクに該当する箇所だけを行範囲指定で読み込んでください。
 
-## 原文章マップ（`./references/playbook_ja.md`）
+## 1. 汎用プレイブック（`./references/playbook_ja.md`）
 
 - **第 1〜3 章（L5-L126）**: 基本理念、アーキテクチャ選択、推奨本番アーキテクチャ
 - **第 4 章（L127-L178）**: ツール設計（スキーマ・権限・べき等性・副作用分離）
@@ -20,25 +20,31 @@ description: >-
 - **第 10〜12 章（L417-L532）**: 評価戦略（Outcome/Trajectory）、CI/CD と決定論的ゲート、オブザーバビリティ
 - **第 13〜15 章（L533-L654）**: 推奨プロジェクト構成、システムプロンプトテンプレート、独立レビュアー用プロンプト
 - **第 16〜18 章（L655-L752）**: 実装ロードマップ、アンチパターン、本番環境チェックリスト
-- **第 19 章（L753-L769）**: コンパクトな運用原則
-- **第 20 章（L770-L779）**: 統合に使用したソース（YouTube 動画リンク）
+- **第 19〜20 章（L753-L779）**: コンパクトな運用原則、ソース一覧
 
-## Gemini 4 設計パターン＆実装ルールマップ（`./references/gemini4_patterns_ja.md`）
+## 2. Gemini 4 設計パターン＆ADK 実装（`./references/gemini4_patterns_ja.md`）
 
-- **1. モデル・思考レベル選定（L7-L20）**: Gemini 4 ファミリー（Neon / Hydrogen / Carbon）と思考レベル（`LOW`〜`XHIGH`）の選定表
-- **2. 10の設計パターン比較（L24-L37）**: 採用基準（Pick）・回避基準（Skip）・コスト増加要因の比較表
-- **3. 推奨構成とプロンプト例（L41-L91）**: パターン 01〜10 の推奨モデル構成と即用プロンプト例
-- **4. Gemini 4 / ADK 実装ルール（L95-L117）**: `FunctionResponse`、並列呼び出し整合性、`continuation_token`、`previous_interaction_id`、暗黙的キャッシュ
+- **1. モデル・思考レベル選定（L7-L20）**: Neon / Hydrogen / Carbon と思考レベル（`LOW`〜`XHIGH`）選定表
+- **2. 10 の設計パターン比較（L24-L37）**: 採用（Pick）・回避（Skip）・コスト増加要因の比較表
+- **3. 推奨構成とプロンプト例（L41-L91）**: パターン 01〜10 のモデル構成と即用プロンプト例
+- **4. Gemini 4 / ADK 実装ルール（L95-L117）**: `FunctionResponse`、並列呼び出し整合、`continuation_token`、暗黙的キャッシュ
 
-## Antigravity `/swarm` 実践運用マップ（`./references/swarm_playbook_ja.md`）
+## 3. Antigravity 4 層ハーネス設計（`./references/harness_design_ja.md`）
 
-- **1. `/swarm` の 4 ロール構成（L7-L16）**: Coordinator / Worker / Verifier / Monitor の責務分離
-- **2. 12 時間ベンチマーク実測ボトルネック（L20-L32）**: 指示待ち遊休・並列マージ衝突・スコア頭打ちの実測値と教訓
-- **3. 長期スウォームの 3 つの必須ルール（L36-L47）**: 完全な隔離（worktree）、明確な境界と非同期自律、可視性と検証ゲート
-- **4. 採用判断とコスト管理（L51-L55）**: Pick / Skip 基準とモデル使い分け
+- **1. 4 層モデルと最小 4 点セット（L7-L14）**: LEARN / GUARD / REVIEW / SCORE の役割と初期導入 4 点
+- **2. 推奨 `.agents/` 構成と運用鉄則（L18-L44）**: 150 行以内 `AGENTS.md`、Allow/Ask/Deny、Plan 承認、ルール還元
+- **3. よくある失敗 5 選（L48-L54）**: 肥大化・全許可・承認疲れ・Plan 欠如・SCORE 欠如の回避
+- **4. コア依頼文テンプレート（L58-L99）**: 初期設計・Plan 承認・独立検品・ルール還元・迷走リセット・伴走育成
+
+## 4. Antigravity `/swarm` 実践運用（`./references/swarm_playbook_ja.md`）
+
+- **1. ロール構成と責務分離（L7-L17）**: Coordinator / Mapper / Worker / Verifier（別モデル）/ Monitor
+- **2. 立ち上げ 4 フェーズ（L21-L41）**: THE TEAM → THE MAP（ここまでコードを書かない）→ THE FILES → THE LOOP / GATES、ワーカー定義例
+- **3. 12 時間ベンチマーク実測ボトルネック（L45-L53）**: 指示待ち遊休・マージ衝突・スコア頭打ちの教訓
+- **4. 3 つの必須ルール＆コスト管理（L57-L75）**: Worktree 隔離、非同期自律、検証ゲート、Pick/Skip とモデル配分
 
 ## 参照時の手順
 
-1. 上記マップからタスクに該当する行範囲を選び、`./references/playbook_ja.md`、`./references/gemini4_patterns_ja.md`、または `./references/swarm_playbook_ja.md` を読み込む。
-2. 決定論的処理とモデル推論の境界、ツールスキーマ、予算上限、評価ケース（および Gemini 4 利用時はモデル・思考レベルと API 制約）の観点で設計またはレビューを行う。
-3. 不可逆なアクションや本番リリース前には、第 17 章（アンチパターン）および第 18 章（本番環境チェックリスト）に照らして確認する。
+1. 上記マップから該当ファイル・行範囲のみを読み込む（不要な全文読み込みを避ける）。
+2. 決定論的処理とモデル推論の境界、権限・スコープ、予算上限、検証ゲートの観点で設計・レビューする。
+3. 不可逆アクションや本番リリース前には、`playbook_ja.md` 第 17〜18 章のアンチパターン・チェックリストを確認する。
