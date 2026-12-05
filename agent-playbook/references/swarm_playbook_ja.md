@@ -1,6 +1,6 @@
 # Antigravity `/swarm` 実践・ロングラン運用プレイブック
 
-Google Cloud Japan の技術記事（12 時間ベンチマークと agy swarm playbook）および `@0xMovez` のレーン分割案に基づく、並列スウォーム開発のロール設計・立ち上げ手順・実測ボトルネック・運用ルールです。
+Google Cloud Japan の技術記事（12 時間ベンチマークと agy swarm playbook）および `@0xMovez` のレーン分割案に基づく、並列スウォーム開発のロール設計・立ち上げ手順・実測ボトルネック・運用ルールです（※`gemini4_patterns_ja.md` パターン 09 の中央制御なし分散型 Swarm とは異なり、Antigravity `/swarm` は Coordinator が統括する並列レーン実装型です）。
 
 ---
 
@@ -65,13 +65,3 @@ Google Cloud Japan の技術記事（12 時間ベンチマークと agy swarm pl
   * Antigravity のビルトイン `/swarm` では **ユーザー指定がない限り Coordinator と同じモデル** でワーカーを実行するのが原則（勝手に別モデルへ切り替えない）。
   * **ユーザーと合意・明示指定がある場合**は、計画・統括に上位モデル、定型実装ワーカーに軽量モデル、Verifier に実装と**別モデル**を割り当てて品質とクオータ効率を両立する。
   * **クオータ枯渇時のモデル固定ガード**: 枠枯渇時の意図しない別モデル切替を避けたい場合は、各ブリーフに「モデル固定・枠枯渇時は新規起動を止めて進捗保持し、再開はユーザー指示を待つ」旨を明記する。
-
----
-
-## 出典
-
-* Antigravity `/swarm` 実践・12 時間ベンチマーク（Google Cloud Japan）:
-  * 前編: https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1
-  * 後編: https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part2
-* Antigravity マルチエージェント構成・レーン分割（`@0xMovez`）:
-  * https://x.com/0xmovez/status/2128495804059115935

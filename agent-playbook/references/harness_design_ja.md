@@ -10,7 +10,7 @@ Antigravity をプロジェクト内で安定・再現性高く稼働させる�
 |---|---|---|---|
 | **LEARN** | 必要な前提情報を過不足なく渡す | `AGENTS.md` / `.agents/skills/` / `references/` | ① `AGENTS.md`（憲法・150 行以内） |
 | **GUARD** | 危険操作とスコープ暴走を防ぐ | Permissions（Allow/Ask/Deny）・`never.md`・環境分離 | ② 権限ルール（Allow / Ask / Deny） |
-| **REVIEW** | 実装と検証を分離し思い込みを潰す | Plan 先行承認・Diff 確認・独立 Subagent 検品 | ③ 最初の Skill（標準手順の定義） |
+| **REVIEW** | 実装と検証を分離し思い込みを潰す | Plan 先行承認・Diff 確認・独立 Subagent 検品 | ③ Plan 承認＋最初の Skill（検証手順含む） |
 | **SCORE** | 客観基準で品質を測り再発防止へ還元 | DoD（完了基準）・自動テスト・改善ログ還元 | ④ 完了確認コマンド / DoD 基準 |
 
 ---
@@ -95,10 +95,3 @@ project-root/
 - 開始前に不足情報（LEARN）と禁止範囲（GUARD）を3行で確認する
 - 完了時に「次回から AGENTS.md や Skill に追記すべきルール」を1つだけ提案する
 ```
-
----
-
-## 出典
-
-* Antigravity×Neon 4 層ハーネス設計（てつじ / `@tetsuji_ai`, `@lucky_note_lab` 経由）: https://x.com/lucky_note_lab/status/2128074804272238849
-* Antigravity マルチエージェント設定構成（`@0xMovez`）: https://x.com/0xmovez/status/2128495804059115935
